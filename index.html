@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог малайской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 23 писателя · 42 произведения</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог малайской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Малайского мира от придворных хроник XIV века до современной прозы, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#ms-classical">Раздел I: Классическая эпоха: хроники, хикаяты и суфийская словесность</a>
+        <a href="#ms-nineteenth">Раздел II: Переходная эпоха: Сингапур, Малакка и Риау</a>
+        <a href="#ms-modern-prose">Раздел III: Рождение современной прозы и малайской мысли</a>
+        <a href="#ms-asas50">Раздел IV: Послевоенный реализм и наследие ASAS 50</a>
+        <a href="#ms-poetry-drama">Раздел V: Поэзия и драма нового времени</a>
+        <a href="#ms-contemporary">Раздел VI: Современная проза: от модернизма до XXI века</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="ms-classical">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · XIV–XVIII века</p>
+          <h2 class="section-title">Классическая эпоха: хроники, хикаяты и суфийская словесность</h2>
+          <p class="section-desc">Придворные хроники и героические повести Пасаи, Малакки и Кедаха, суфийская поэзия и наставления правителям Ачеха — истоки письменной традиции на малайском языке.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-anonim">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Неизвестные авторы</h3>
+                  <p class="author-role">Придворные хроники и героические хикаяты · <span class="tabular">XIV–XVIII вв.</span></p>
+                </div>
+                <span class="author-count">4 произв.</span>
+              </header>
+              <p class="author-bio">Безымянные хронисты и повествователи Малайского мира, чьи рукописи на джави составили основу классического прозаического канона.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-anonim-hikayat-raja-raja-pasai">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.01</span>
+                    <a class="work-link" href="./works/anonim-hikayat-raja-raja-pasai.html">Хикаят о царях Пасаи</a>
+                    <span class="work-meta">XIV в. · Хроника</span>
+                  </div>
+                  <p class="work-summary">Одна из древнейших малайских хроник — легендарная история основания мусульманского государства Самудра-Пасай на севере Суматры и принятия ислама его правителями.</p>
+                </li>
+                <li class="work-item" id="work-anonim-hikayat-hang-tuah">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.02</span>
+                    <a class="work-link" href="./works/anonim-hikayat-hang-tuah.html">Хикаят о Хан Туахе</a>
+                    <span class="work-meta">ок. XVII в. · Героический хикаят</span>
+                  </div>
+                  <p class="work-summary">Повесть о Хан Туахе, легендарном воине и адмирале (лаксамане) Малаккского султаната, о его верности трону и дружбе-соперничестве с Хан Джебатом.</p>
+                </li>
+                <li class="work-item" id="work-anonim-hikayat-seri-rama">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.03</span>
+                    <a class="work-link" href="./works/anonim-hikayat-seri-rama.html">Хикаят о Шри Раме</a>
+                    <span class="work-meta">XVI–XVII вв. · Эпическая повесть</span>
+                  </div>
+                  <p class="work-summary">Малайская версия «Рамаяны», в которой индийский эпос о Раме и Сите переосмыслен на языке и в образах малайского придворного повествования.</p>
+                </li>
+                <li class="work-item" id="work-anonim-hikayat-merong-mahawangsa">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.04</span>
+                    <a class="work-link" href="./works/anonim-hikayat-merong-mahawangsa.html">Хикаят о Меронг Махавангсе</a>
+                    <span class="work-meta">XVIII–XIX вв. · Хроника (Анналы Кедаха)</span>
+                  </div>
+                  <p class="work-summary">Легендарная хроника султаната Кедах, ведущая его историю от мифического основателя Меронг Махавангсы и объясняющая происхождение правящей династии.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-tun-sri-lanang">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тун Шри Ланганг</h3>
+                  <p class="author-role">Придворный сановник и редактор «Малайских анналов» · <span class="tabular">1565–1659</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Бендахара Джохора, которому традиция приписывает редактирование и окончательное оформление главного исторического памятника малайской литературы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tun-sri-lanang-sejarah-melayu">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.05</span>
+                    <a class="work-link" href="./works/tun-sri-lanang-sejarah-melayu.html">Малайские анналы (Сулалат ус-салатин)</a>
+                    <span class="work-meta">1612 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">Родословная малаккских султанов и летопись расцвета и падения Малаккского султаната, ставшая образцом малайской придворной прозы.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-hamzah-fansuri">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хамзах Фансури</h3>
+                  <p class="author-role">Суфийский поэт и мыслитель Ачеха · <span class="tabular">кон. XVI – нач. XVII вв.</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Первый крупный малайский суфийский автор, создатель жанра мистического шаира и философской прозы на малайском языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hamzah-fansuri-syair-perahu">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.06</span>
+                    <a class="work-link" href="./works/hamzah-fansuri-syair-perahu.html">Шаир о ладье</a>
+                    <span class="work-meta">кон. XVI – нач. XVII вв. · Суфийская поэма (шаир)</span>
+                  </div>
+                  <p class="work-summary">Аллегорическая поэма, в которой плавание корабля становится образом духовного пути человека к Богу.</p>
+                </li>
+                <li class="work-item" id="work-hamzah-fansuri-asrar-al-arifin">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.07</span>
+                    <a class="work-link" href="./works/hamzah-fansuri-asrar-al-arifin.html">Тайны познающих</a>
+                    <span class="work-meta">кон. XVI – нач. XVII вв. · Суфийский трактат</span>
+                  </div>
+                  <p class="work-summary">Богословско-философский трактат на малайском языке, толкующий учение о единстве бытия и пути мистического познания.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-bukhari-al-jauhari">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Бухари аль-Джаухари</h3>
+                  <p class="author-role">Автор наставлений правителям · <span class="tabular">кон. XVI – нач. XVII вв.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Автор, работавший при дворе Ачеха и создавший один из главных малайских сводов политической и нравственной мысли.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-bukhari-al-jauhari-taj-us-salatin">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.08</span>
+                    <a class="work-link" href="./works/bukhari-al-jauhari-taj-us-salatin.html">Венец султанов</a>
+                    <span class="work-meta">1603 · Зерцало правителей</span>
+                  </div>
+                  <p class="work-summary">Назидательный трактат о справедливом правлении, обязанностях султана и устройстве государства, написанный в традиции «зерцал для государей».</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-nuruddin-ar-raniri">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нуруддин ар-Ранири</h3>
+                  <p class="author-role">Богослов и придворный историограф Ачеха · <span class="tabular">ум. 1658</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Учёный индийского происхождения, ставший при ачехском дворе влиятельным богословом и автором энциклопедических сочинений на малайском языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-nuruddin-ar-raniri-bustan-as-salatin">
+                  <div class="work-row">
+                    <span class="work-code">МС-01.09</span>
+                    <a class="work-link" href="./works/nuruddin-ar-raniri-bustan-as-salatin.html">Сад султанов</a>
+                    <span class="work-meta">ок. 1638 · Энциклопедический свод</span>
+                  </div>
+                  <p class="work-summary">Обширный компендиум, соединяющий всемирную историю, жизнеописания пророков и правителей, нравоучения и сведения о малайских государствах.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="ms-nineteenth">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XIX век</p>
+          <h2 class="section-title">Переходная эпоха: Сингапур, Малакка и Риау</h2>
+          <p class="section-desc">Автобиографическая проза и путевые записки Мунши Абдуллы, историческая и нравоучительная словесность острова Пенъенгат — переход от придворной рукописной традиции к личному авторскому голосу.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-munshi-abdullah">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдулла бин Абдул Кадир Мунши</h3>
+                  <p class="author-role">Писатель, переводчик и учитель языка · <span class="tabular">1796–1854</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Уроженец Малакки, работавший в Сингапуре; его принято считать «отцом современной малайской литературы» за обращение к личному опыту и современности.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-munshi-abdullah-syair-singapura-terbakar">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.01</span>
+                    <a class="work-link" href="./works/munshi-abdullah-syair-singapura-terbakar.html">Шаир о горящем Сингапуре</a>
+                    <span class="work-meta">1830 · Поэма-шаир</span>
+                  </div>
+                  <p class="work-summary">Стихотворный рассказ очевидца о большом пожаре в Сингапуре, одно из первых малайских произведений на события современной автору жизни.</p>
+                </li>
+                <li class="work-item" id="work-munshi-abdullah-kisah-pelayaran-abdullah">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.02</span>
+                    <a class="work-link" href="./works/munshi-abdullah-kisah-pelayaran-abdullah.html">Рассказ о путешествии Абдуллы</a>
+                    <span class="work-meta">1838 · Путевые записки</span>
+                  </div>
+                  <p class="work-summary">Дневник поездки автора из Сингапура на восточное побережье Малайского полуострова с наблюдениями о быте, нравах и власти местных правителей.</p>
+                </li>
+                <li class="work-item" id="work-munshi-abdullah-hikayat-abdullah">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.03</span>
+                    <a class="work-link" href="./works/munshi-abdullah-hikayat-abdullah.html">Хикаят Абдуллы</a>
+                    <span class="work-meta">1849 · Автобиография</span>
+                  </div>
+                  <p class="work-summary">Автобиографические записки, рисующие Малакку и Сингапур в эпоху становления британского влияния и впервые выводящие в центр повествования личность самого автора.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-raja-ali-haji">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Раджа Али Хаджи</h3>
+                  <p class="author-role">Историк, поэт и грамматист двора Риау-Лингга · <span class="tabular">ок. 1808–ок. 1873</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Крупнейший интеллектуал острова Пенъенгат, соединивший в своих сочинениях историю, поэзию, право и изучение малайского языка.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-raja-ali-haji-gurindam-dua-belas">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.04</span>
+                    <a class="work-link" href="./works/raja-ali-haji-gurindam-dua-belas.html">Двенадцать гуриндамов</a>
+                    <span class="work-meta">1847 · Дидактическая поэма (гуриндам)</span>
+                  </div>
+                  <p class="work-summary">Цикл из двенадцати глав в рифмованных двустишиях о вере, долге, нравственности и мудром поведении человека.</p>
+                </li>
+                <li class="work-item" id="work-raja-ali-haji-tuhfat-al-nafis">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.05</span>
+                    <a class="work-link" href="./works/raja-ali-haji-tuhfat-al-nafis.html">Драгоценный дар</a>
+                    <span class="work-meta">1860-е · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">История малайских и бугисских правителей Джохора-Риау, соединяющая хроникальную точность с литературной выразительностью.</p>
+                </li>
+                <li class="work-item" id="work-raja-ali-haji-silsilah-melayu-dan-bugis">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.06</span>
+                    <a class="work-link" href="./works/raja-ali-haji-silsilah-melayu-dan-bugis.html">Родословная малайцев и бугисов</a>
+                    <span class="work-meta">1865 · Генеалогическая хроника</span>
+                  </div>
+                  <p class="work-summary">Хроника родословных малайских и бугисских правящих домов, созданная вместе с отцом автора Раджей Ахмадом.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-raja-aisyah-sulaiman">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Раджа Айша Сулейман</h3>
+                  <p class="author-role">Писательница двора Риау-Лингга · <span class="tabular">1869–1924</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Одна из первых женщин-авторов малайской прозы, представительница круга острова Пенъенгат, где литература была частью придворной жизни.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-raja-aisyah-sulaiman-hikayat-syamsul-anuar">
+                  <div class="work-row">
+                    <span class="work-code">МС-02.07</span>
+                    <a class="work-link" href="./works/raja-aisyah-sulaiman-hikayat-syamsul-anuar.html">Хикаят о Шамсуль Анваре</a>
+                    <span class="work-meta">1890-е · Роман-хикаят</span>
+                  </div>
+                  <p class="work-summary">Один из первых прозаических текстов, созданных женщиной в малайской литературе, написанный в традиции придворного хикаята.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="ms-modern-prose">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1920–1940-е годы</p>
+          <h2 class="section-title">Рождение современной прозы и малайской мысли</h2>
+          <p class="section-desc">Первые романы и сатирические повести, борьба за единые нормы литературного языка и рост национального самосознания накануне и в годы войны.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-syed-sheikh-al-hadi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Сайид Шейх аль-Хади</h3>
+                  <p class="author-role">Журналист, реформатор и автор первых романов · <span class="tabular">1867–1934</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Деятель мусульманского реформизма и издатель, чьи романы принято считать началом современной малайской прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-syed-sheikh-al-hadi-hikayat-faridah-hanum">
+                  <div class="work-row">
+                    <span class="work-code">МС-03.01</span>
+                    <a class="work-link" href="./works/syed-sheikh-al-hadi-hikayat-faridah-hanum.html">Хикаят о Фариде Ханум</a>
+                    <span class="work-meta">1925–1926 · Роман</span>
+                  </div>
+                  <p class="work-summary">Один из первых романов в малайской литературе, затрагивающий вопросы образования женщин и влияния современности на жизнь мусульманского общества.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ishak-haji-muhammad">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ишак Хаджи Мухаммад (Пак Сако)</h3>
+                  <p class="author-role">Писатель, журналист и политический деятель · <span class="tabular">1909–1991</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Автор сатирической прозы и деятель антиколониального движения, известный также под псевдонимом Пак Сако.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-ishak-haji-muhammad-putera-gunung-tahan">
+                  <div class="work-row">
+                    <span class="work-code">МС-03.02</span>
+                    <a class="work-link" href="./works/ishak-haji-muhammad-putera-gunung-tahan.html">Принц горы Тахан</a>
+                    <span class="work-meta">1937 · Сатирическая повесть</span>
+                  </div>
+                  <p class="work-summary">Сатирическая повесть-аллегория, высмеивающая колониальные порядки и самодовольство власти.</p>
+                </li>
+                <li class="work-item" id="work-ishak-haji-muhammad-anak-mat-lela-gila">
+                  <div class="work-row">
+                    <span class="work-code">МС-03.03</span>
+                    <a class="work-link" href="./works/ishak-haji-muhammad-anak-mat-lela-gila.html">Сын безумного Мата Лелы</a>
+                    <span class="work-meta">1941 · Сатирическая повесть</span>
+                  </div>
+                  <p class="work-summary">Сатира на нравы малайского общества, соединяющая комические эпизоды с критикой невежества и пассивности.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-zaba">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Заба (Зайнал Абидин бин Ахмад)</h3>
+                  <p class="author-role">Лингвист, эссеист и педагог · <span class="tabular">1895–1973</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Крупнейший исследователь малайского языка первой половины XX века, чьи грамматики и руководства закрепили нормы современного литературного письма.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-zaba-ilmu-mengarang-melayu">
+                  <div class="work-row">
+                    <span class="work-code">МС-03.04</span>
+                    <a class="work-link" href="./works/zaba-ilmu-mengarang-melayu.html">Наука малайского сочинительства</a>
+                    <span class="work-meta">1934 · Руководство по стилистике</span>
+                  </div>
+                  <p class="work-summary">Пособие по искусству письма на малайском языке: построение фразы, стиль и приёмы выразительной прозы.</p>
+                </li>
+                <li class="work-item" id="work-zaba-pelita-bahasa-melayu">
+                  <div class="work-row">
+                    <span class="work-code">МС-03.05</span>
+                    <a class="work-link" href="./works/zaba-pelita-bahasa-melayu.html">Светоч малайского языка</a>
+                    <span class="work-meta">1941 · Грамматика</span>
+                  </div>
+                  <p class="work-summary">Фундаментальная грамматика малайского языка, надолго ставшая основой преподавания и стандартизации языка.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="ms-asas50">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1950–1970-е годы</p>
+          <h2 class="section-title">Послевоенный реализм и наследие ASAS 50</h2>
+          <p class="section-desc">Литература, выросшая из лозунга «искусство для общества» и движения ASAS 50: деревня и город, бедность, колониальное наследие и становление нации.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-a-samad-said">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">А. Самад Саид</h3>
+                  <p class="author-role">Романист и поэт послевоенного Сингапура и Малайи · <span class="tabular">род. 1935</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Один из главных реалистов малайской литературы, национальный лауреат Малайзии, пишущий о городской бедности, войне и человеческом достоинстве.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-a-samad-said-salina">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.01</span>
+                    <a class="work-link" href="./works/a-samad-said-salina.html">Салина</a>
+                    <span class="work-meta">1961 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о женщине, вынужденной бороться за выживание в послевоенном Сингапуре, где бедность ломает судьбы людей.</p>
+                </li>
+                <li class="work-item" id="work-a-samad-said-sungai-mengalir-lesu">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.02</span>
+                    <a class="work-link" href="./works/a-samad-said-sungai-mengalir-lesu.html">Река течёт лениво</a>
+                    <span class="work-meta">1967 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о жизни малайского общества в годы войны и оккупации, в котором частные судьбы становятся частью большой истории.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-shahnon-ahmad">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шахнон Ахмад</h3>
+                  <p class="author-role">Романист, критик и университетский преподаватель · <span class="tabular">1933–2017</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Национальный лауреат Малайзии (1982), мастер деревенской прозы и социальной аллегории.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-shahnon-ahmad-rentong">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.03</span>
+                    <a class="work-link" href="./works/shahnon-ahmad-rentong.html">Рентонг</a>
+                    <span class="work-meta">1965 · Роман</span>
+                  </div>
+                  <p class="work-summary">Ранний роман Шахнона Ахмада из жизни малайской деревни, где личные судьбы переплетены с укладом общины.</p>
+                </li>
+                <li class="work-item" id="work-shahnon-ahmad-ranjau-sepanjang-jalan">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.04</span>
+                    <a class="work-link" href="./works/shahnon-ahmad-ranjau-sepanjang-jalan.html">Шипы на всём пути</a>
+                    <span class="work-meta">1966 · Роман</span>
+                  </div>
+                  <p class="work-summary">Жёсткий реалистический роман о бедной крестьянской семье рисоводов, которая день за днём борется с нуждой и несправедливостью.</p>
+                </li>
+                <li class="work-item" id="work-shahnon-ahmad-srengenge">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.05</span>
+                    <a class="work-link" href="./works/shahnon-ahmad-srengenge.html">Сренгенге</a>
+                    <span class="work-meta">1973 · Роман-притча</span>
+                  </div>
+                  <p class="work-summary">Роман-притча, действие которого связано с деревенской общиной и горой Сренгенге, где столкновение человека, природы и традиции приобретает символический смысл.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-arena-wati">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Арена Вати (Мухаммад Дахлан Абдул Баинг)</h3>
+                  <p class="author-role">Романист, исследователь малайско-бугисской культуры · <span class="tabular">1925–2009</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Уроженец Южного Сулавеси бугисского происхождения, ставший одним из самых плодовитых малайских романистов и национальным лауреатом (1988).</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-arena-wati-lingkaran">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.06</span>
+                    <a class="work-link" href="./works/arena-wati-lingkaran.html">Круг</a>
+                    <span class="work-meta">1962 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман Арены Вати начала 1960-х годов, в котором автор обращается к жизни и судьбам людей, выросших на перекрёстке малайской и бугисской культур.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-harun-aminurrashid">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Харун Аминуррашид</h3>
+                  <p class="author-role">Писатель, журналист и издатель · <span class="tabular">1907–1986</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Родом из Сингапура, один из самых плодовитых авторов малайского исторического романа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-harun-aminurrashid-panglima-awang">
+                  <div class="work-row">
+                    <span class="work-code">МС-04.07</span>
+                    <a class="work-link" href="./works/harun-aminurrashid-panglima-awang.html">Полководец Аванг</a>
+                    <span class="work-meta">1958 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Исторический роман о малайце Аванге, прошедшем через эпоху великих географических открытий и плавания Магеллана.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="ms-poetry-drama">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1960–1980-е годы</p>
+          <h2 class="section-title">Поэзия и драма нового времени</h2>
+          <p class="section-desc">Лирика гражданского звучания, поэтические эксперименты и новый малайский театр второй половины XX века.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-usman-awang">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Усман Аванг</h3>
+                  <p class="author-role">Поэт и драматург, национальный лауреат · <span class="tabular">1929–2001</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Один из самых читаемых малайских поэтов XX века, национальный лауреат Малайзии (1983), автор лирики, стихов гражданского звучания и пьес.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-usman-awang-gurindam-jiwa">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.01</span>
+                    <a class="work-link" href="./works/usman-awang-gurindam-jiwa.html">Гуриндам души</a>
+                    <span class="work-meta">1960 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Ранний поэтический сборник, в котором личное чувство соединяется с размышлением о человеке и обществе.</p>
+                </li>
+                <li class="work-item" id="work-usman-awang-duri-dan-api">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.02</span>
+                    <a class="work-link" href="./works/usman-awang-duri-dan-api.html">Шипы и огонь</a>
+                    <span class="work-meta">1967 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Сборник стихов, в котором сочетаются лирическая интонация и гражданское высказывание.</p>
+                </li>
+                <li class="work-item" id="work-usman-awang-muzika-uda-dan-dara">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.03</span>
+                    <a class="work-link" href="./works/usman-awang-muzika-uda-dan-dara.html">Мюзикл «Уда и Дара»</a>
+                    <span class="work-meta">1972 · Драма-мюзикл</span>
+                  </div>
+                  <p class="work-summary">Музыкальная драма о любви двух молодых героев, в которой стихи и сценическое действие соединяются в лирическое театральное высказывание.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-latiff-mohidin">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Латиф Мохидин</h3>
+                  <p class="author-role">Поэт и художник · <span class="tabular">род. 1941</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Поэт и живописец, чьи стихи и рисунки соединяют малайскую традицию с современной европейской и азиатской образностью.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-latiff-mohidin-sungai-mekong">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.04</span>
+                    <a class="work-link" href="./works/latiff-mohidin-sungai-mekong.html">Река Меконг</a>
+                    <span class="work-meta">1971 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Знаменитый поэтический сборник, переведённый на несколько языков, где образ реки связан с темой странствия и поиска собственного пути.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-muhammad-haji-salleh">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мухаммад Хаджи Салле</h3>
+                  <p class="author-role">Поэт, критик и филолог · <span class="tabular">род. 1942</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Национальный лауреат Малайзии (1991), поэт и исследователь малайской литературы, пишущий также по-английски.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-muhammad-haji-salleh-sajak-sajak-sejarah-melayu">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.05</span>
+                    <a class="work-link" href="./works/muhammad-haji-salleh-sajak-sajak-sejarah-melayu.html">Стихи из «Малайских анналов»</a>
+                    <span class="work-meta">1981 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Поэтический цикл, в котором автор обращается к сюжетам и образам «Малайских анналов» и переосмысляет их на языке современной поэзии.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-noordin-hassan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Нордин Хассан</h3>
+                  <p class="author-role">Драматург и режиссёр · <span class="tabular">род. 1929</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Национальный лауреат Малайзии (1993), автор пьес и создатель концепции «Театра фитры», основанного на духовной традиции.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-noordin-hassan-bukan-lalang-ditiup-angin">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.06</span>
+                    <a class="work-link" href="./works/noordin-hassan-bukan-lalang-ditiup-angin.html">Не трава, колеблемая ветром</a>
+                    <span class="work-meta">1970 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Ранняя пьеса Нордина Хассана, название которой в буквальном переводе означает «не трава, колеблемая ветром».</p>
+                </li>
+                <li class="work-item" id="work-noordin-hassan-jangan-bunuh-rama-rama">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.07</span>
+                    <a class="work-link" href="./works/noordin-hassan-jangan-bunuh-rama-rama.html">Не убивайте бабочек</a>
+                    <span class="work-meta">1978 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Пьеса зрелого периода драматурга, развивающая его интерес к символическому, поэтическому театру.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-zurinah-hassan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Зуринах Хасан</h3>
+                  <p class="author-role">Поэтесса и прозаик · <span class="tabular">род. 1949</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Первая женщина, удостоенная звания национального лауреата Малайзии (2015).</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-zurinah-hassan-sesayup-jalan">
+                  <div class="work-row">
+                    <span class="work-code">МС-05.08</span>
+                    <a class="work-link" href="./works/zurinah-hassan-sesayup-jalan.html">Сесаюп Джалан</a>
+                    <span class="work-meta">1974 · Ранняя книга</span>
+                  </div>
+                  <p class="work-summary">Одна из ранних книг Зуринах Хасан, в которой уже определились интонация и круг тем будущей национальной лауреатки.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="ms-contemporary">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1970-е – 2000-е годы</p>
+          <h2 class="section-title">Современная проза: от модернизма до XXI века</h2>
+          <p class="section-desc">Многонациональная тематика, политическая аллегория, историческая и философская проза — новые голоса литературы Малайзии.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-abdullah-hussain">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Абдулла Хуссейн</h3>
+                  <p class="author-role">Романист и журналист · <span class="tabular">1920–2014</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Национальный лауреат Малайзии (1996), автор романов о жизни малайского общества и межэтнических отношениях.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-abdullah-hussain-interlok">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.01</span>
+                    <a class="work-link" href="./works/abdullah-hussain-interlok.html">Интерлок</a>
+                    <span class="work-meta">1971 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о судьбах трёх общин — малайской, китайской и индийской — и об их сближении. В 2010–2011 годах включение книги в школьную программу вызвало общественную дискуссию.</p>
+                </li>
+                <li class="work-item" id="work-abdullah-hussain-imam">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.02</span>
+                    <a class="work-link" href="./works/abdullah-hussain-imam.html">Имам</a>
+                    <span class="work-meta">1995 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман, в центре которого фигура религиозного наставника и жизнь мусульманской общины.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-anwar-ridhwan">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Анвар Ридван</h3>
+                  <p class="author-role">Романист, драматург и критик · <span class="tabular">род. 1949</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Национальный лауреат Малайзии (2009), один из ведущих представителей модернистской и аллегорической прозы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-anwar-ridhwan-hari-hari-terakhir-seorang-seniman">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.03</span>
+                    <a class="work-link" href="./works/anwar-ridhwan-hari-hari-terakhir-seorang-seniman.html">Последние дни одного художника</a>
+                    <span class="work-meta">1979 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман о судьбе художника и о месте искусства в быстро меняющемся мире, написанный в манере модернистской прозы.</p>
+                </li>
+                <li class="work-item" id="work-anwar-ridhwan-naratif-ogonshoto">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.04</span>
+                    <a class="work-link" href="./works/anwar-ridhwan-naratif-ogonshoto.html">Повествование об Огоншото</a>
+                    <span class="work-meta">2001 · Роман-аллегория</span>
+                  </div>
+                  <p class="work-summary">Политическая аллегория о вымышленном острове Огоншото, в которой история колониализма и власти рассказана языком притчи.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-faisal-tehrani">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Фейсал Техрани</h3>
+                  <p class="author-role">Романист, драматург и эссеист · <span class="tabular">род. 1974</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Представитель нового поколения, пишущий исторические и религиозно-нравственные романы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-faisal-tehrani-1515">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.05</span>
+                    <a class="work-link" href="./works/faisal-tehrani-1515.html">1515</a>
+                    <span class="work-meta">2002 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">Исторический роман, обращённый к эпохе, когда Малайский мир столкнулся с приходом португальцев.</p>
+                </li>
+                <li class="work-item" id="work-faisal-tehrani-manikam-kalbu">
+                  <div class="work-row">
+                    <span class="work-code">МС-06.06</span>
+                    <a class="work-link" href="./works/faisal-tehrani-manikam-kalbu.html">Самоцвет сердца</a>
+                    <span class="work-meta">2007 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман, опубликованный Институтом языка и литературы Малайзии, с религиозно-нравственной проблематикой, характерной для автора.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание малайской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
